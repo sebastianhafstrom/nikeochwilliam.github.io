@@ -7,14 +7,62 @@
     <title>Sidan är låst</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
+      @font-face {
+        font-family: "Brittany Signature";
+        src: url("assets/fonts/BrittanySignature.ttf") format("truetype");
+        font-display: swap;
+      }
+
       :root {
+        --bg: #F8F4EF;
+        --text: #545454;
+        --accent: #5C7382;
+        --script: "Brittany Signature", "Snell Roundhand", cursive;
+        --serif: "Cormorant Garamond", "Times New Roman", serif;
+
+        /* Mobile values (Figma 375px frame) */
+        --gutter: 24px;
+        --body-size: 20px;
+        --body-lh: 32px;
+        --heading-size: 24px;
+        --heading-gap: 8px;
+        --section-gap: 40px;
+        --title-size: 39px;
+        --subtitle-size: 32px;
+        --subtitle-lh: 40px;
+        --title-gap: 16px;
+        --rsvp-size: 20px;
+        --rsvp-lh: 32px;
+        --hero-gap: 56px;
+        --hero-pad-top: 88px; /* 24px frame padding + 64px hero padding */
+        --hero-pad-bottom: 64px;
+
         color-scheme: light;
-        background: #F8F4EF;
-        color: #545454;
-        font-family: "Cormorant Garamond", "Times New Roman", serif;
-        font-size: 19px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--serif);
+      }
+
+      @media (min-width: 768px) {
+        /* Desktop values (Figma 1440px frame) */
+        :root {
+          --gutter: clamp(32px, 11.1vw, 160px);
+          --body-lh: 40px;
+          --heading-size: 28px;
+          --heading-gap: 16px;
+          --section-gap: 80px;
+          --title-size: 80px;
+          --subtitle-size: 40px;
+          --subtitle-lh: 48px;
+          --title-gap: 32px;
+          --rsvp-size: 28px;
+          --rsvp-lh: 40px;
+          --hero-gap: 80px;
+          --hero-pad-top: 200px;
+          --hero-pad-bottom: 200px;
+        }
       }
 
       * {
@@ -24,115 +72,252 @@
       body {
         margin: 0;
         min-width: 320px;
-        line-height: 1.55;
-      }
-
-      main {
-        width: min(100% - 2rem, 760px);
-        margin: 0 auto;
-        padding: clamp(3rem, 10vw, 7rem) 0;
-      }
-
-      h1,
-      h2,
-      h3 {
-        color: #93A5B2;
-        font-family: "TAN Pearl", Brittany, Georgia, serif;
-        font-weight: 400;
-        line-height: 1.2;
-      }
-
-      h1 {
-        margin: 0 0 2rem;
-        font-size: clamp(2.4rem, 8vw, 4.5rem);
-        text-align: center;
-      }
-
-      h2 {
-        margin: 3rem 0 1rem;
-        font-size: 2rem;
-      }
-
-      h3 {
-        margin: 1.5rem 0 0.5rem;
-        font-size: 1.45rem;
+        background: var(--bg);
+        font-size: var(--body-size);
+        line-height: var(--body-lh);
       }
 
       p {
-        margin: 0.75rem 0;
+        margin: 0;
       }
 
-      a {
-        color: #718896;
-        text-underline-offset: 0.2em;
+      a,
+      .link-like {
+        color: var(--accent);
+        font-weight: 700;
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
       }
 
-      .invitation {
+      strong {
+        font-weight: 600;
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--bg);
+      }
+
+      .site-header-inner {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 56px var(--gutter) 24px;
+      }
+
+      .brand {
+        color: var(--accent);
+        font-family: var(--script);
+        font-size: 16px;
+        line-height: normal;
+        letter-spacing: 1.6px;
+        text-decoration: none;
+        font-weight: 400;
+      }
+
+      .menu-button {
+        display: block;
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+
+      .menu-button img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .site-nav {
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 0 var(--gutter) 24px;
+      }
+
+      .site-nav[hidden] {
+        display: none;
+      }
+
+      .site-nav ul {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 8px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .site-nav a {
+        font-weight: 400;
+        text-decoration: none;
+      }
+
+      .site-nav a:hover,
+      .site-nav a:focus-visible {
+        text-decoration: underline;
+      }
+
+      @media (min-width: 768px) {
+        .site-header {
+          position: static;
+        }
+
+        .site-header-inner {
+          align-items: center;
+          height: 104px;
+          padding: 24px var(--gutter);
+        }
+
+        .brand {
+          font-size: 32px;
+          letter-spacing: normal;
+        }
+
+        .menu-button {
+          width: 48px;
+          height: 48px;
+        }
+      }
+
+      /* Content */
+      main {
+        width: min(100% - 2 * var(--gutter), 800px);
+        margin: 0 auto;
+        padding-bottom: var(--hero-pad-top);
+      }
+
+      @media (min-width: 768px) {
+        main {
+          padding-bottom: 160px;
+        }
+      }
+
+      main:focus {
+        outline: none;
+      }
+
+      .hero {
+        display: flex;
+        flex-direction: column;
+        gap: var(--hero-gap);
+        padding: var(--hero-pad-top) 0 var(--hero-pad-bottom);
         text-align: center;
       }
 
-      .hero-photo {
-        display: block;
-        width: min(100%, 620px);
-        height: auto;
-        margin: 0 auto 2rem;
+      .hero-title {
+        display: flex;
+        flex-direction: column;
+        gap: var(--title-gap);
+        margin: 0;
+        color: var(--accent);
+        font-weight: 400;
+      }
+
+      .hero-names {
+        font-family: var(--script);
+        font-size: var(--title-size);
+        line-height: 102.6px;
+      }
+
+      .hero-date {
+        font-family: var(--serif);
+        font-size: var(--subtitle-size);
+        line-height: var(--subtitle-lh);
       }
 
       .rsvp {
-        font-size: 1.2rem;
+        font-size: var(--rsvp-size);
+        line-height: var(--rsvp-lh);
       }
 
-      .contact {
-        max-width: 620px;
-        margin: 2rem auto 0;
+      .sections {
+        display: flex;
+        flex-direction: column;
+        gap: var(--section-gap);
       }
 
-      .qa {
-        margin-top: 4rem;
-        border-top: 1px solid #d8d1c9;
-        padding-top: 1rem;
+      .divider {
+        display: block;
+        width: 100%;
+        height: 1px;
       }
 
-      .qa h3 {
-        border-bottom: 1px solid #d8d1c9;
-        padding-bottom: 0.5rem;
+      .section {
+        scroll-margin-top: 120px;
       }
 
+      .section h2 {
+        margin: 0 0 var(--heading-gap);
+        font-size: var(--heading-size);
+        font-weight: 700;
+        line-height: 40px;
+      }
+
+      .section p + p {
+        margin-top: var(--body-lh);
+      }
+
+      /* Figma ends this section with an empty line of text */
+      .section-trailing-line {
+        padding-bottom: var(--body-lh);
+      }
+
+      /* Password gate */
       .password-gate {
-        max-width: 440px;
+        width: min(100% - 2 * var(--gutter), 440px);
+        padding: var(--hero-pad-top) 0;
         text-align: center;
       }
 
       .password-gate h1 {
-        font-size: 2.4rem;
+        margin: 0 0 16px;
+        color: var(--accent);
+        font-family: var(--script);
+        font-size: min(var(--title-size), 48px);
+        font-weight: 400;
+        line-height: 1.6;
+        white-space: nowrap;
       }
 
       .password-gate label {
         display: block;
-        margin-top: 1.5rem;
+        margin-top: 24px;
       }
 
       .password-gate input,
       .password-gate button {
         width: 100%;
-        margin-top: 0.75rem;
-        padding: 0.65rem;
-        border: 1px solid #718896;
+        margin-top: 12px;
+        padding: 10px;
+        border: 1px solid var(--accent);
         border-radius: 4px;
         font: inherit;
       }
 
       .password-gate button {
-        background: #545454;
-        color: #F8F4EF;
+        background: var(--accent);
+        color: var(--bg);
         cursor: pointer;
+      }
+
+      .password-gate #password-error {
+        margin-top: 12px;
       }
     </style>
   </head>
   <body>
     <main class="password-gate" id="password-gate">
-      <h1>Sidan är låst</h1>
-      <p>Ange lösenordet för att öppna sidan.</p>
+      <h1>Nike &amp; William</h1>
+      <p>Sidan är låst. Ange lösenordet för att öppna den.</p>
       <form id="password-form">
         <label for="site-password">Lösenord</label>
         <input id="site-password" type="password" autocomplete="current-password" required aria-describedby="password-error">
@@ -142,37 +327,96 @@
       <noscript><p>Du behöver aktivera JavaScript för att öppna sidan.</p></noscript>
     </main>
     <template id="site-content">
-      <main id="wedding-content" tabindex="-1">
-      <header class="invitation">
-        <h1>Nike och Williams bröllop<br>1 maj 2027</h1>
-        <img class="hero-photo" src="https://github.com/user-attachments/assets/3a540089-1c3e-433c-99c3-caa332d62cb0" alt="Två personer på en snötäckt fjälltopp">
-        <p class="rsvp">
-          Anmäl dig till bröllopet – klicka
-          <a href="https://tally.so/r/b5JVQe" target="_blank" rel="noopener noreferrer">här</a>.
-          OSA senast 14 februari 2027.
-        </p>
-        <p class="contact">
-          Är du intresserad av att hålla tal? Hör av dig till Toast Masters Clara Berg och Johan på
-          <a href="mailto:nikeochwilliam@gmail.com">nikeochwilliam@gmail.com</a>
-          senast 1 april 2027. Clara och Johan kommer återkomma till dig i god tid innan bröllopet.
-        </p>
+      <header class="site-header">
+        <div class="site-header-inner">
+          <a class="brand" href="#top">Nike &amp; William</a>
+          <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Meny">
+            <img src="assets/menu.svg" alt="">
+          </button>
+        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Innehåll" hidden>
+          <ul>
+            <li><a href="#tal">Tal</a></li>
+            <li><a href="#vigsel">Vigsel</a></li>
+            <li><a href="#transport">Transport till Kavallerimässen</a></li>
+            <li><a href="#kavallerimassen">Kavallerimässen</a></li>
+            <li><a href="#middag">Middag och fest</a></li>
+            <li><a href="#kladkod">Klädkod</a></li>
+            <li><a href="#barn">Barn</a></li>
+            <li><a href="#presenter">Presenter</a></li>
+          </ul>
+        </nav>
       </header>
 
-      <section class="qa" aria-labelledby="qa-heading">
-        <h2 id="qa-heading">Q&amp;A</h2>
-        <h3>Vigsel</h3>
-        <p>Var gärna på plats senast 15 minuter innan vigseln börjar. Eftersom parkeringen vid kyrkan är begränsad rekommenderar vi att ni åker taxi eller kommunalt.</p>
-        <h3>Transport till Kavallerimässen</h3>
-        <p>Efter vigseln promenerar vi gemensamt till Kavallerimässen. Det tar cirka 15 minuter. Vid regn eller om ni inte önskar gå ansvarar varje gäst för att boka taxi. Se adressen till Kavallerimässen på inbjudan.</p>
-        <h3>Kavallerimässen</h3>
-        <p>Eftersom Kavallerimässen är ett skyddsobjekt måste ni visa giltig legitimation (pass, körkort eller nationellt ID-kort) vid inpassering. Det finns ingen parkering på plats.</p>
-        <h3>Program för kvällen</h3>
-        <p>Information om kvällens program kommer senare.</p>
-        <h3>Övrigt (klädkod, presenter och barn)</h3>
-        <p><strong>Klädkod: Smoking!</strong> Vi älskar att klä upp oss och hoppas att ni gör detsamma. Ni som äger en mässdräkt får gärna bära den!</p>
-        <p><strong>Presenter:</strong> Vi är otroligt tacksamma för att ni vill fira denna dag med oss – den största gåvan är att ni är med. Om ni vill uppmärksamma oss tar vi tacksamt emot bidrag till vår bröllopsresa (se Swish-insamlingen på inbjudan). Vi tycker också om vackra och praktiska ting från KitchenLab, Svenskt Tenn, Wira Bruk och Rörstrand. Upplevelser, gärna sportiga och tillsammans med er, är också uppskattade!</p>
-        <p><strong>Barn:</strong> Information kommer senare.</p>
-      </section>
+      <main id="wedding-content" tabindex="-1">
+        <section class="hero" id="top">
+          <h1 class="hero-title">
+            <span class="hero-names">Nike och William</span>
+            <span class="hero-date">Bröllop 1 maj 2027</span>
+          </h1>
+          <div class="rsvp">
+            <p>Anmäl dig till bröllopet - klicka <a href="https://tally.so/r/b5JVQe" target="_blank" rel="noopener noreferrer">här</a>.</p>
+            <p>OSA senast söndag den 14 februari 2027</p>
+          </div>
+        </section>
+
+        <div class="sections">
+          <img class="divider" src="assets/divider.svg" alt="">
+          <section class="section" id="tal" aria-labelledby="tal-heading">
+            <h2 id="tal-heading">Är du intresserad av att hålla tal?</h2>
+            <p>Är du intresserad av att hålla tal? Hör av dig till Toast Masters Clara Berg och Johan Frisell på <a href="mailto:nikeochwilliam@gmail.com">nikeochwilliam@gmail.com</a> senast <strong>1 april 2027</strong>. Skriv gärna en rad om vem du är, vad du tänker dig och kontaktuppgifter. Clara och Johan kommer att återkomma till dig i god tid innan bröllopet.</p>
+          </section>
+
+          <img class="divider" src="assets/divider.svg" alt="">
+          <section class="section" id="vigsel" aria-labelledby="vigsel-heading">
+            <h2 id="vigsel-heading">Vigsel</h2>
+            <p>Var gärna på plats senast 15 minuter innan vigseln börjar. Eftersom parkeringen vid kyrkan är begränsad rekommenderar vi att ni åker taxi eller kommunalt. Adressen till kyrkan finns på inbjudningskortet.</p>
+          </section>
+
+          <img class="divider" src="assets/divider.svg" alt="">
+          <section class="section" id="transport" aria-labelledby="transport-heading">
+            <h2 id="transport-heading">Transport till Kavallerimässen</h2>
+            <p>Var och en ansvarar för att ta sig till Kavallerimässen på egen hand, men om vädret tillåter önskar vi att vi promenerar dit gemensamt direkt efter vigseln. Det är en 15-20 minuters promenad genom stan (underlaget är mestadels asfalt).</p>
+            <p>Även på Kavallerimässen råder dåligt med parkering, så om någon kör bil så rekommenderas gatuparkering i närheten på Östermalm/Gärdet.</p>
+            <p>Adressen till Kavallerimässen finns på inbjudningskortet.</p>
+          </section>
+
+          <img class="divider" src="assets/divider.svg" alt="">
+          <section class="section section-trailing-line" id="kavallerimassen" aria-labelledby="kavallerimassen-heading">
+            <h2 id="kavallerimassen-heading">Kavallerimässen</h2>
+            <p>Eftersom Kavallerimässen är ett skyddsobjekt måste ni visa <strong>giltig legitimation</strong> (pass, körkort eller nationellt ID-kort) vid inpassering.</p>
+            <p>Väl inne på mässen är det tillåtet att fotografera, notera dock att det är <strong>fotoförbud utanför Kavallerimässen och byggnaden bredvid (Högkvarteret)</strong> - så vi ber att inte fotografera byggnaderna.</p>
+          </section>
+
+          <img class="divider" src="assets/divider.svg" alt="">
+          <section class="section" id="middag" aria-labelledby="middag-heading">
+            <h2 id="middag-heading">Middag och fest</h2>
+            <p>Efter vigseln väntar brudskål och fortsatt middag på Kavallerimässen.</p>
+            <p>Under middagen leds vi av Toast Masters Clara Berg och Johan Frisell - våra goda vänner från Försvarsmakten och Officersprogrammet på Karlberg. Önskar du hålla tal - se detaljer längre upp på hemsidan.</p>
+            <p>Bröllopsfesten slutar kl 01:00.</p>
+          </section>
+
+          <img class="divider" src="assets/divider.svg" alt="">
+          <section class="section" id="kladkod" aria-labelledby="kladkod-heading">
+            <h2 id="kladkod-heading">Klädkod</h2>
+            <p>Smoking! Vi älskar att klä upp och hoppas att ni gör detsamma. Våra vänner i Försvarsmakten (yrkes- som reservofficer) får gärna bära <strong>stor mässdräkt</strong>.</p>
+          </section>
+
+          <img class="divider" src="assets/divider.svg" alt="">
+          <section class="section" id="barn" aria-labelledby="barn-heading">
+            <h2 id="barn-heading">Barn</h2>
+            <p>Barn är varmt välkomna till vigseln i kyrkan. Middag och fest firar vi sedan tillsammans med våra vuxna vänner och familjer. För de allra minsta som fortfarande ammas gör vi självklart ett undantag.</p>
+          </section>
+
+          <img class="divider" src="assets/divider.svg" alt="">
+          <section class="section" id="presenter" aria-labelledby="presenter-heading">
+            <h2 id="presenter-heading">Presenter</h2>
+            <p>Vi är otroligt tacksamma för att ni vill fira denna dag med oss – den största gåvan är att ni är med.</p>
+            <p>Den som önskar uppmärksamma oss med en gåva får gärna, om så önskas, bidra till vår bröllopsresa. Brudens bror Sebastian Hafström ansvarar för insamlingen (Swish <span class="link-like">0730943567</span>).</p>
+            <p>Vi tycker också om både vackra och praktiska ting från (exempelvis) KitchenLab, Svenskt Tenn, Wira Bruk och Rörstrand. Upplevelser, både avkopplande eller i sportig karaktär (och kanske tillsammans med er), är också uppskattade.</p>
+            <p>Det viktigaste för oss är förstås att få fira dagen tillsammans med er!</p>
+          </section>
+        </div>
       </main>
     </template>
     <script>
@@ -182,11 +426,35 @@
       const password = document.getElementById("site-password");
       const error = document.getElementById("password-error");
 
+      function setUpMenu() {
+        const button = document.getElementById("menu-button");
+        const nav = document.getElementById("site-nav");
+
+        function setOpen(open) {
+          button.setAttribute("aria-expanded", String(open));
+          nav.hidden = !open;
+        }
+
+        button.addEventListener("click", () => {
+          setOpen(button.getAttribute("aria-expanded") !== "true");
+        });
+        nav.addEventListener("click", (event) => {
+          if (event.target.closest("a")) setOpen(false);
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && !nav.hidden) {
+            setOpen(false);
+            button.focus();
+          }
+        });
+      }
+
       function unlockSite() {
         const content = document.getElementById("site-content");
         document.getElementById("password-gate").replaceWith(content.content.cloneNode(true));
         content.remove();
         document.title = "Nike och Williams bröllop 1 maj 2027";
+        setUpMenu();
         document.getElementById("wedding-content").focus();
       }
 
