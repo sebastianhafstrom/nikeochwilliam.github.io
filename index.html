@@ -93,101 +93,6 @@
         font-weight: 600;
       }
 
-      /* Header */
-      .site-header {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        background: var(--bg);
-      }
-
-      .site-header-inner {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 56px var(--gutter) 24px;
-      }
-
-      .brand {
-        color: var(--accent);
-        font-family: var(--script);
-        font-size: 16px;
-        line-height: normal;
-        letter-spacing: 1.6px;
-        text-decoration: none;
-        font-weight: 400;
-      }
-
-      .menu-button {
-        display: block;
-        width: 20px;
-        height: 20px;
-        padding: 0;
-        border: 0;
-        background: none;
-        cursor: pointer;
-      }
-
-      .menu-button img {
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
-
-      .site-nav {
-        max-width: 1440px;
-        margin: 0 auto;
-        padding: 0 var(--gutter) 24px;
-      }
-
-      .site-nav[hidden] {
-        display: none;
-      }
-
-      .site-nav ul {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 8px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .site-nav a {
-        font-weight: 400;
-        text-decoration: none;
-      }
-
-      .site-nav a:hover,
-      .site-nav a:focus-visible {
-        text-decoration: underline;
-      }
-
-      @media (min-width: 768px) {
-        .site-header {
-          position: static;
-        }
-
-        .site-header-inner {
-          align-items: center;
-          height: 104px;
-          padding: 24px var(--gutter);
-        }
-
-        .brand {
-          font-size: 32px;
-          letter-spacing: normal;
-        }
-
-        .menu-button {
-          width: 48px;
-          height: 48px;
-        }
-      }
-
       /* Content */
       main {
         width: min(100% - 2 * var(--gutter), 800px);
@@ -249,10 +154,6 @@
         display: block;
         width: 100%;
         height: 1px;
-      }
-
-      .section {
-        scroll-margin-top: 120px;
       }
 
       .section h2 {
@@ -321,29 +222,8 @@
       <noscript><p>Du behöver aktivera JavaScript för att öppna sidan.</p></noscript>
     </main>
     <template id="site-content">
-      <header class="site-header">
-        <div class="site-header-inner">
-          <a class="brand" href="#top">Nike &amp; William</a>
-          <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Meny">
-            <img src="assets/menu.svg" alt="">
-          </button>
-        </div>
-        <nav class="site-nav" id="site-nav" aria-label="Innehåll" hidden>
-          <ul>
-            <li><a href="#tal">Tal</a></li>
-            <li><a href="#vigsel">Vigsel</a></li>
-            <li><a href="#transport">Transport till Kavallerimässen</a></li>
-            <li><a href="#kavallerimassen">Kavallerimässen</a></li>
-            <li><a href="#middag">Middag och fest</a></li>
-            <li><a href="#kladkod">Klädkod</a></li>
-            <li><a href="#barn">Barn</a></li>
-            <li><a href="#presenter">Presenter</a></li>
-          </ul>
-        </nav>
-      </header>
-
       <main id="wedding-content" tabindex="-1">
-        <section class="hero" id="top">
+        <section class="hero">
           <h1 class="hero-title">
             <span class="hero-names">Nike och William</span>
             <span class="hero-date">Bröllop 1 maj 2027</span>
@@ -420,35 +300,11 @@
       const password = document.getElementById("site-password");
       const error = document.getElementById("password-error");
 
-      function setUpMenu() {
-        const button = document.getElementById("menu-button");
-        const nav = document.getElementById("site-nav");
-
-        function setOpen(open) {
-          button.setAttribute("aria-expanded", String(open));
-          nav.hidden = !open;
-        }
-
-        button.addEventListener("click", () => {
-          setOpen(button.getAttribute("aria-expanded") !== "true");
-        });
-        nav.addEventListener("click", (event) => {
-          if (event.target.closest("a")) setOpen(false);
-        });
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && !nav.hidden) {
-            setOpen(false);
-            button.focus();
-          }
-        });
-      }
-
       function unlockSite() {
         const content = document.getElementById("site-content");
         document.getElementById("password-gate").replaceWith(content.content.cloneNode(true));
         content.remove();
         document.title = "Nike och Williams bröllop 1 maj 2027";
-        setUpMenu();
         document.getElementById("wedding-content").focus();
       }
 
