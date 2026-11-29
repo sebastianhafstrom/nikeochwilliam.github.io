@@ -38,6 +38,7 @@
         --hero-gap: 56px;
         --hero-pad-top: 88px; /* 24px frame padding + 64px hero padding */
         --hero-pad-bottom: 64px;
+        --header-h: 70px;
 
         color-scheme: light;
         background: var(--bg);
@@ -62,7 +63,18 @@
           --hero-gap: 80px;
           --hero-pad-top: 200px;
           --hero-pad-bottom: 200px;
+          --header-h: 104px;
         }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        html {
+          scroll-behavior: smooth;
+        }
+      }
+
+      html.menu-open {
+        overflow: hidden;
       }
 
       * {
@@ -81,8 +93,7 @@
         margin: 0;
       }
 
-      a,
-      .link-like {
+      a {
         color: var(--accent);
         font-weight: 700;
         text-decoration: underline;
@@ -93,7 +104,182 @@
         font-weight: 600;
       }
 
+      /* Header (pinned) */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--bg);
+      }
+
+      .site-header-inner {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        height: var(--header-h);
+        max-width: 1440px;
+        margin: 0 auto;
+        padding: 24px var(--gutter);
+      }
+
+      .brand {
+        color: var(--accent);
+        font-family: var(--script);
+        font-size: 16px;
+        line-height: normal;
+        letter-spacing: 1.6px;
+      }
+
+      .icon-button {
+        display: block;
+        padding: 0;
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+
+      .icon-button img {
+        display: block;
+      }
+
+      .menu-button .icon-large {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .site-header-inner {
+          align-items: center;
+        }
+
+        .brand {
+          font-size: 32px;
+          letter-spacing: normal;
+        }
+
+        .menu-button .icon-large {
+          display: block;
+        }
+
+        .menu-button .icon-small {
+          display: none;
+        }
+      }
+
+      /* Menu overlay */
+      .menu-layer {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        visibility: hidden;
+        transition: visibility 0s linear 300ms;
+      }
+
+      .menu-layer.is-open {
+        visibility: visible;
+        transition-delay: 0s;
+      }
+
+      .menu-backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.25);
+        opacity: 0;
+        transition: opacity 300ms ease-out;
+      }
+
+      .menu-panel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: min(293px, 100%);
+        height: 100%;
+        overflow-y: auto;
+        padding-bottom: 8px;
+        background: var(--bg);
+        transform: translateX(100%);
+        transition: transform 300ms ease-out;
+      }
+
+      .menu-layer.is-open .menu-backdrop {
+        opacity: 1;
+      }
+
+      .menu-layer.is-open .menu-panel {
+        transform: none;
+      }
+
+      @media (min-width: 768px) {
+        .menu-panel {
+          height: auto;
+          max-height: 100%;
+          transform: translateY(-100%);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .menu-layer,
+        .menu-backdrop,
+        .menu-panel {
+          transition: none;
+        }
+      }
+
+      .menu-head {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 24px;
+      }
+
+      .menu-title {
+        flex: 1;
+        color: var(--accent);
+        font-family: var(--script);
+        font-size: 16px;
+        line-height: normal;
+        letter-spacing: 1.6px;
+      }
+
+      .menu-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .menu-item {
+        display: block;
+        padding: 8px 24px;
+        color: var(--text);
+        font-size: 20px;
+        font-weight: 400;
+        line-height: 32px;
+        text-decoration: none;
+      }
+
+      .menu-item[aria-current] {
+        font-weight: 700;
+      }
+
+      .menu-item:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+      }
+
+      @media (hover: hover) {
+        .menu-item:hover {
+          background: rgba(240, 232, 221, 0.5);
+        }
+      }
+
       /* Content */
+      #top {
+        scroll-margin-top: var(--header-h);
+      }
+
+      .section {
+        scroll-margin-top: calc(var(--header-h) + 24px);
+      }
+
       main {
         width: min(100% - 2 * var(--gutter), 800px);
         margin: 0 auto;
@@ -222,8 +408,43 @@
       <noscript><p>Du behöver aktivera JavaScript för att öppna sidan.</p></noscript>
     </main>
     <template id="site-content">
+      <header class="site-header">
+        <div class="site-header-inner">
+          <span class="brand">Nike &amp; William</span>
+          <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Öppna menyn" aria-expanded="false" aria-controls="site-menu">
+            <img class="icon-small" src="assets/menu-small.svg" width="20" height="20" alt="">
+            <img class="icon-large" src="assets/menu.svg" width="48" height="48" alt="">
+          </button>
+        </div>
+      </header>
+
+      <div class="menu-layer" id="site-menu">
+        <div class="menu-backdrop" data-close-menu></div>
+        <div class="menu-panel" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+          <div class="menu-head">
+            <span class="menu-title" id="menu-title">Meny</span>
+            <button class="icon-button" type="button" aria-label="Stäng menyn" data-close-menu>
+              <img src="assets/close.svg" width="24" height="24" alt="">
+            </button>
+          </div>
+          <nav aria-label="Innehåll">
+            <ul class="menu-list">
+              <li><a class="menu-item" href="#top">Start</a></li>
+              <li><a class="menu-item" href="#tal">Tal</a></li>
+              <li><a class="menu-item" href="#vigsel">Vigsel</a></li>
+              <li><a class="menu-item" href="#transport">Transport till Kavallerimässen</a></li>
+              <li><a class="menu-item" href="#kavallerimassen">Kavallerimässen</a></li>
+              <li><a class="menu-item" href="#middag">Middag och fest</a></li>
+              <li><a class="menu-item" href="#kladkod">Klädkod</a></li>
+              <li><a class="menu-item" href="#barn">Barn</a></li>
+              <li><a class="menu-item" href="#presenter">Presenter</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+
       <main id="wedding-content" tabindex="-1">
-        <section class="hero">
+        <section class="hero" id="top">
           <h1 class="hero-title">
             <span class="hero-names">Nike och William</span>
             <span class="hero-date">Bröllop 1 maj 2027</span>
@@ -286,7 +507,7 @@
           <section class="section" id="presenter" aria-labelledby="presenter-heading">
             <h2 id="presenter-heading">Presenter</h2>
             <p>Vi är otroligt tacksamma för att ni vill fira denna dag med oss – den största gåvan är att ni är med.</p>
-            <p>Den som önskar uppmärksamma oss med en gåva får gärna, om så önskas, bidra till vår bröllopsresa. Brudens bror Sebastian Hafström ansvarar för insamlingen (Swish <span class="link-like">0730943567</span>).</p>
+            <p>Den som önskar uppmärksamma oss med en gåva får gärna, om så önskas, bidra till vår bröllopsresa. Brudens bror Sebastian Hafström ansvarar för insamlingen (Swish 073&nbsp;094&nbsp;35&nbsp;67).</p>
             <p>Vi tycker också om både vackra och praktiska ting från (exempelvis) KitchenLab, Svenskt Tenn, Wira Bruk och Rörstrand. Upplevelser, både avkopplande eller i sportig karaktär (och kanske tillsammans med er), är också uppskattade.</p>
             <p>Det viktigaste för oss är förstås att få fira dagen tillsammans med er!</p>
           </section>
@@ -300,11 +521,111 @@
       const password = document.getElementById("site-password");
       const error = document.getElementById("password-error");
 
+      function setUpMenu() {
+        const layer = document.getElementById("site-menu");
+        const openButton = document.getElementById("menu-button");
+        const closeButton = layer.querySelector(".menu-head [data-close-menu]");
+        const header = document.querySelector(".site-header");
+        const main = document.getElementById("wedding-content");
+        const links = [...layer.querySelectorAll(".menu-item")];
+        const targets = links.map((link) => document.getElementById(link.hash.slice(1)));
+        let clickedTarget = null;
+
+        function setOpen(open, { restoreFocus = true } = {}) {
+          layer.classList.toggle("is-open", open);
+          document.documentElement.classList.toggle("menu-open", open);
+          openButton.setAttribute("aria-expanded", String(open));
+          header.inert = open;
+          main.inert = open;
+          if (open) {
+            closeButton.focus();
+          } else if (restoreFocus) {
+            openButton.focus();
+          }
+        }
+
+        function setCurrent(target) {
+          links.forEach((link, i) => {
+            if (targets[i] === target) {
+              link.setAttribute("aria-current", "location");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        }
+
+        // The current section is the last one whose top has scrolled past
+        // the pinned header plus a third of the remaining viewport.
+        function updateCurrent() {
+          if (clickedTarget) {
+            setCurrent(clickedTarget);
+            return;
+          }
+          const headerHeight = header.getBoundingClientRect().height;
+          const line = headerHeight + (window.innerHeight - headerHeight) / 3;
+          const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+          let current = targets[0];
+          for (const target of targets) {
+            if (target.getBoundingClientRect().top <= line) current = target;
+          }
+          setCurrent(atBottom ? targets[targets.length - 1] : current);
+        }
+
+        // After a menu click, keep that item selected even if the page cannot
+        // scroll its title all the way up. The jump has settled once no scroll
+        // event arrives for 200ms; the next scroll after that is the visitor's
+        // own and releases the selection.
+        let jumpSettled = true;
+        let settleTimer = 0;
+
+        function waitForJumpToSettle() {
+          clearTimeout(settleTimer);
+          settleTimer = setTimeout(() => {
+            jumpSettled = true;
+          }, 200);
+        }
+
+        openButton.addEventListener("click", () => setOpen(true));
+        layer.querySelectorAll("[data-close-menu]").forEach((element) => {
+          element.addEventListener("click", () => setOpen(false));
+        });
+        links.forEach((link, i) => {
+          link.addEventListener("click", () => {
+            clickedTarget = targets[i];
+            jumpSettled = false;
+            waitForJumpToSettle();
+            setOpen(false, { restoreFocus: false });
+            setCurrent(clickedTarget);
+          });
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && layer.classList.contains("is-open")) {
+            setOpen(false);
+          }
+        });
+
+        let frame = 0;
+        window.addEventListener("scroll", () => {
+          if (clickedTarget) {
+            if (jumpSettled) {
+              clickedTarget = null;
+            } else {
+              waitForJumpToSettle();
+            }
+          }
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(updateCurrent);
+        }, { passive: true });
+        window.addEventListener("resize", updateCurrent);
+        updateCurrent();
+      }
+
       function unlockSite() {
         const content = document.getElementById("site-content");
         document.getElementById("password-gate").replaceWith(content.content.cloneNode(true));
         content.remove();
         document.title = "Nike och Williams bröllop 1 maj 2027";
+        setUpMenu();
         document.getElementById("wedding-content").focus();
       }
 
