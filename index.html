@@ -215,11 +215,11 @@
 
       @media (min-width: 768px) {
         /* Open on top of the menu button: the 24px close icon (24px in from
-           the panel's top-right corner) is centred where the 48px menu icon
-           sits (24px header padding, right edge at the header gutter). */
+           the panel's top-right corner) is centred where the 24px menu icon
+           sits (vertically centred in the header, right edge at the gutter). */
         .menu-panel {
           top: 16px;
-          right: calc(max(0px, (100% - 1440px) / 2) + var(--gutter) - 12px);
+          right: calc(max(0px, (100% - 1440px) / 2) + var(--gutter) - 24px);
           height: auto;
           max-height: calc(100% - 16px);
           transform: translateY(calc(-100% - 16px));
@@ -423,7 +423,7 @@
           <a class="brand" href="#top">Nike &amp; William</a>
           <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Öppna menyn" aria-expanded="false" aria-controls="site-menu">
             <img class="icon-small" src="assets/menu-small.svg" width="20" height="20" alt="">
-            <img class="icon-large" src="assets/menu.svg" width="48" height="48" alt="">
+            <img class="icon-large" src="assets/menu.svg" width="24" height="24" alt="">
           </button>
         </div>
       </header>
