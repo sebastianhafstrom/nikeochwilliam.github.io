@@ -1,61 +1,69 @@
-"""Render the N&W favicon from the Figma spec (node 4434:120).
+"""Build the raster favicons from assets/favicon.svg (Figma node 4434:120).
 
-Spec: 218x218 frame, fully rounded (circle), fill #F8F4EF; text "N&W" in
-Brittany Signature 48px, line-height 102.6px, colour #5C7382, centred.
-Usage (from the repo root, needs Pillow):
-    python3 tools/make_favicon.py assets/fonts/BrittanySignature.ttf .
+The SVG is a 218x218 circle (rect rx=109) with the "N&W" lettering already
+outlined, so no font is needed. macOS Quick Look (`qlmanage`) renders it at
+high resolution, but not at the requested size: it draws the icon smaller in
+the top-left corner of a white canvas. So we also render a square-cornered
+copy, whose cream background fills the whole icon, use its extent to crop
+both renders, then mask the circle with Pillow and scale down to each size.
+
+Usage (from the repo root, macOS with Pillow installed):
+    python3 tools/make_favicon.py
 """
-import sys
+import re
+import subprocess
+import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw
 
-FRAME = 218
-FONT_SIZE = 48
-LINE_HEIGHT = 102.6
-BG = (0xF8, 0xF4, 0xEF, 255)
-FG = (0x5C, 0x73, 0x82, 255)
-SCALE = 8  # supersample, then downscale
+ROOT = Path(__file__).resolve().parent.parent
+SVG = ROOT / "assets" / "favicon.svg"
+RENDER = 1744  # 8x the 218px frame
 
 
-def render(font_path: str, square_background: bool) -> Image.Image:
-    size = FRAME * SCALE
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
-    if square_background:
-        draw.rectangle([0, 0, size, size], fill=BG)
-    else:
-        draw.ellipse([0, 0, size - 1, size - 1], fill=BG)
-
-    font = ImageFont.truetype(font_path, FONT_SIZE * SCALE)
-    ascent, descent = font.getmetrics()
-    text = "N&W"
-    advance = font.getlength(text)
-    # Figma centres the font's ascent+descent box inside the line-height box,
-    # and the line box is centred in the frame by the auto-layout.
-    line_h = LINE_HEIGHT * SCALE
-    line_top = (size - line_h) / 2
-    baseline = line_top + (line_h - (ascent + descent)) / 2 + ascent
-    x = (size - advance) / 2
-    draw.text((x, baseline), text, font=font, fill=FG, anchor="ls")
-    return img
+def render(svg_text: str, workdir: Path, name: str) -> Image.Image:
+    src = workdir / f"{name}.svg"
+    src.write_text(svg_text)
+    subprocess.run(
+        ["qlmanage", "-t", "-s", str(RENDER), "-o", str(workdir), str(src)],
+        check=True,
+        capture_output=True,
+    )
+    return Image.open(workdir / f"{name}.svg.png").convert("RGBA")
 
 
 def main() -> None:
-    font_path, root = sys.argv[1], Path(sys.argv[2])
-    round_icon = render(font_path, square_background=False)
-    square_icon = render(font_path, square_background=True)
+    svg = SVG.read_text()
+    # iOS fills transparency with black and rounds corners itself, so the
+    # home-screen icon uses a square background (same colour, rx removed).
+    square_svg = re.sub(r'rx="109"', 'rx="0"', svg, count=1)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        workdir = Path(tmp)
+        round_img = render(svg, workdir, "round")
+        square_img = render(square_svg, workdir, "square")
+
+    white = Image.new("RGB", square_img.size, (255, 255, 255))
+    drawn = ImageChops.difference(square_img.convert("RGB"), white).convert("L")
+    box = drawn.point(lambda v: 255 if v > 3 else 0).getbbox()
+    if box is None:
+        raise SystemExit("Quick Look produced an empty render")
+    round_img = round_img.crop(box)
+    square_img = square_img.crop(box)
+
+    mask = Image.new("L", round_img.size, 0)
+    ImageDraw.Draw(mask).ellipse([0, 0, round_img.width - 1, round_img.height - 1], fill=255)
+    round_img.putalpha(mask)
 
     def resized(img: Image.Image, px: int) -> Image.Image:
         return img.resize((px, px), Image.LANCZOS)
 
-    resized(round_icon, 192).save(root / "assets" / "favicon-192.png")
-    resized(round_icon, 48).save(
-        root / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)]
+    resized(round_img, 192).save(ROOT / "assets" / "favicon-192.png")
+    resized(round_img, 48).save(
+        ROOT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)]
     )
-    # iOS fills transparent pixels with black and rounds the corners itself,
-    # so the home-screen icon uses the square background.
-    resized(square_icon, 180).save(root / "assets" / "apple-touch-icon.png")
+    resized(square_img, 180).save(ROOT / "assets" / "apple-touch-icon.png")
 
 
 if __name__ == "__main__":
