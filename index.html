@@ -129,8 +129,10 @@
         color: var(--accent);
         font-family: var(--script);
         font-size: 16px;
+        font-weight: 400;
         line-height: normal;
         letter-spacing: 1.6px;
+        text-decoration: none;
       }
 
       .icon-button {
@@ -212,10 +214,15 @@
       }
 
       @media (min-width: 768px) {
+        /* Open on top of the menu button: the 24px close icon (24px in from
+           the panel's top-right corner) is centred where the 48px menu icon
+           sits (24px header padding, right edge at the header gutter). */
         .menu-panel {
+          top: 16px;
+          right: calc(max(0px, (100% - 1440px) / 2) + var(--gutter) - 12px);
           height: auto;
-          max-height: 100%;
-          transform: translateY(-100%);
+          max-height: calc(100% - 16px);
+          transform: translateY(calc(-100% - 16px));
         }
       }
 
@@ -413,7 +420,7 @@
     <template id="site-content">
       <header class="site-header">
         <div class="site-header-inner">
-          <span class="brand">Nike &amp; William</span>
+          <a class="brand" href="#top">Nike &amp; William</a>
           <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Öppna menyn" aria-expanded="false" aria-controls="site-menu">
             <img class="icon-small" src="assets/menu-small.svg" width="20" height="20" alt="">
             <img class="icon-large" src="assets/menu.svg" width="48" height="48" alt="">
