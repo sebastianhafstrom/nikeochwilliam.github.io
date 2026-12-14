@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#F8F4EF">
-    <title>Sidan är låst</title>
+    <title>Nike och Williams bröllop 1 maj 2027</title>
     <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="icon" type="image/png" href="assets/favicon-192.png" sizes="192x192">
@@ -382,179 +382,119 @@
       .section p + p {
         margin-top: var(--body-lh);
       }
-      /* Password gate */
-      .password-gate {
-        width: min(100% - 2 * var(--gutter), 440px);
-        padding: var(--hero-pad-top) 0;
-        text-align: center;
-      }
-
-      .password-gate h1 {
-        margin: 0 0 16px;
-        color: var(--accent);
-        font-family: var(--script);
-        font-size: min(var(--title-size), 48px);
-        font-weight: 400;
-        line-height: 1.6;
-        white-space: nowrap;
-      }
-
-      .password-gate label {
-        display: block;
-        margin-top: 24px;
-      }
-
-      .password-gate input,
-      .password-gate button {
-        width: 100%;
-        margin-top: 12px;
-        padding: 10px;
-        border: 1px solid var(--accent);
-        border-radius: 4px;
-        font: inherit;
-      }
-
-      .password-gate button {
-        background: var(--accent);
-        color: var(--bg);
-        cursor: pointer;
-      }
-
-      .password-gate #password-error {
-        margin-top: 12px;
-      }
     </style>
   </head>
   <body>
-    <main class="password-gate" id="password-gate">
-      <h1>Nike &amp; William</h1>
-      <p>Sidan är låst. Ange lösenordet för att öppna den.</p>
-      <form id="password-form">
-        <label for="site-password">Lösenord</label>
-        <input id="site-password" type="password" autocomplete="current-password" required aria-describedby="password-error">
-        <button id="unlock-button" type="submit" disabled>Öppna sidan</button>
-        <p id="password-error" role="status"></p>
-      </form>
-      <noscript><p>Du behöver aktivera JavaScript för att öppna sidan.</p></noscript>
-    </main>
-    <template id="site-content">
-      <header class="site-header">
-        <div class="site-header-inner">
-          <a class="brand" href="#top">Nike &amp; William</a>
-          <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Öppna menyn" aria-expanded="false" aria-controls="site-menu">
-            <img class="icon-small" src="assets/menu-small.svg" width="20" height="20" alt="">
-            <img class="icon-large" src="assets/menu.svg" width="24" height="24" alt="">
+    <header class="site-header">
+      <div class="site-header-inner">
+        <a class="brand" href="#top">Nike &amp; William</a>
+        <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Öppna menyn" aria-expanded="false" aria-controls="site-menu">
+          <img class="icon-small" src="assets/menu-small.svg" width="20" height="20" alt="">
+          <img class="icon-large" src="assets/menu.svg" width="24" height="24" alt="">
+        </button>
+      </div>
+    </header>
+
+    <div class="menu-layer" id="site-menu">
+      <div class="menu-backdrop" data-close-menu></div>
+      <div class="menu-panel" role="dialog" aria-modal="true" aria-labelledby="menu-title">
+        <div class="menu-head">
+          <span class="menu-title" id="menu-title">Meny</span>
+          <button class="icon-button" type="button" aria-label="Stäng menyn" data-close-menu>
+            <img src="assets/close.svg" width="24" height="24" alt="">
           </button>
         </div>
-      </header>
-
-      <div class="menu-layer" id="site-menu">
-        <div class="menu-backdrop" data-close-menu></div>
-        <div class="menu-panel" role="dialog" aria-modal="true" aria-labelledby="menu-title">
-          <div class="menu-head">
-            <span class="menu-title" id="menu-title">Meny</span>
-            <button class="icon-button" type="button" aria-label="Stäng menyn" data-close-menu>
-              <img src="assets/close.svg" width="24" height="24" alt="">
-            </button>
-          </div>
-          <nav aria-label="Innehåll">
-            <ul class="menu-list">
-              <li><a class="menu-item" href="#top">Start</a></li>
-              <li><a class="menu-item" href="#vigsel">Vigsel</a></li>
-              <li><a class="menu-item" href="#transport">Transport till Kavallerimässen</a></li>
-              <li><a class="menu-item" href="#kavallerimassen">Kavallerimässen</a></li>
-              <li><a class="menu-item" href="#middag">Middag och fest</a></li>
-              <li><a class="menu-item" href="#tal">Tal</a></li>
-              <li><a class="menu-item" href="#kladkod">Klädkod</a></li>
-              <li><a class="menu-item" href="#barn">Barn</a></li>
-              <li><a class="menu-item" href="#presenter">Presenter</a></li>
-            </ul>
-          </nav>
-        </div>
+        <nav aria-label="Innehåll">
+          <ul class="menu-list">
+            <li><a class="menu-item" href="#top">Start</a></li>
+            <li><a class="menu-item" href="#vigsel">Vigsel</a></li>
+            <li><a class="menu-item" href="#transport">Transport till Kavallerimässen</a></li>
+            <li><a class="menu-item" href="#kavallerimassen">Kavallerimässen</a></li>
+            <li><a class="menu-item" href="#middag">Middag och fest</a></li>
+            <li><a class="menu-item" href="#tal">Tal</a></li>
+            <li><a class="menu-item" href="#kladkod">Klädkod</a></li>
+            <li><a class="menu-item" href="#barn">Barn</a></li>
+            <li><a class="menu-item" href="#presenter">Presenter</a></li>
+          </ul>
+        </nav>
       </div>
+    </div>
 
-      <main id="wedding-content" tabindex="-1">
-        <section class="hero" id="top">
-          <h1 class="hero-title">
-            <span class="hero-names">Nike och William</span>
-            <span class="hero-date">Bröllop 1 maj 2027</span>
-          </h1>
-          <div class="rsvp">
-            <p>Anmäl dig till bröllopet - klicka <a href="https://tally.so/r/b5JVQe" target="_blank" rel="noopener noreferrer">här</a>.</p>
-            <p>OSA senast söndag den 14 februari 2027</p>
-          </div>
-          <div class="intro">
-            <p>Vi ser fram emot att få fira vår bröllopsdag tillsammans med er och räknar nu ner dagarna till vår stora dag. Nedan har vi samlat lite praktisk information som vi hoppas kan besvara eventuella frågor inför dagen.</p>
-            <p class="signature">Nike och William</p>
-          </div>
+    <main id="wedding-content" tabindex="-1">
+      <section class="hero" id="top">
+        <h1 class="hero-title">
+          <span class="hero-names">Nike och William</span>
+          <span class="hero-date">Bröllop 1 maj 2027</span>
+        </h1>
+        <div class="rsvp">
+          <p>Anmäl dig till bröllopet - klicka <a href="https://tally.so/r/b5JVQe" target="_blank" rel="noopener noreferrer">här</a>.</p>
+          <p>OSA senast söndag den 14 februari 2027</p>
+        </div>
+        <div class="intro">
+          <p>Vi ser fram emot att få fira vår bröllopsdag tillsammans med er och räknar nu ner dagarna till vår stora dag. Nedan har vi samlat lite praktisk information som vi hoppas kan besvara eventuella frågor inför dagen.</p>
+          <p class="signature">Nike och William</p>
+        </div>
+      </section>
+
+      <div class="sections">
+        <img class="divider" src="assets/divider.svg" alt="">
+        <section class="section" id="vigsel" aria-labelledby="vigsel-heading">
+          <h2 id="vigsel-heading">Vigsel</h2>
+          <p>Vigseln börjar kl 15:30 och vi ber er att vara på plats senast 15 min innan. Eftersom parkeringen vid kyrkan är begränsad rekommenderar vi att ni åker taxi eller kommunalt. Adressen till kyrkan är Östermalmsgatan 20 och står även med på inbjudningskortet.</p>
         </section>
 
-        <div class="sections">
-          <img class="divider" src="assets/divider.svg" alt="">
-          <section class="section" id="vigsel" aria-labelledby="vigsel-heading">
-            <h2 id="vigsel-heading">Vigsel</h2>
-            <p>Vigseln börjar kl 15:30 och vi ber er att vara på plats senast 15 min innan. Eftersom parkeringen vid kyrkan är begränsad rekommenderar vi att ni åker taxi eller kommunalt. Adressen till kyrkan är Östermalmsgatan 20 och står även med på inbjudningskortet.</p>
-          </section>
+        <img class="divider" src="assets/divider.svg" alt="">
+        <section class="section" id="transport" aria-labelledby="transport-heading">
+          <h2 id="transport-heading">Transport till Kavallerimässen</h2>
+          <p>Det är inte möjligt att parkera på Kavallerimässen, så om man kör bil så rekommenderas gatuparkering i närheten av Östermalm/Gärdet. Åker man taxi till eller från Kavallerimässen går det självklart bra att bli avsläppt eller upphämtad direkt vid adressen.</p>
+          <p>Adressen till Kavallerimässen är Lidingövägen 28 och står även med på inbjudningskortet.</p>
+        </section>
 
-          <img class="divider" src="assets/divider.svg" alt="">
-          <section class="section" id="transport" aria-labelledby="transport-heading">
-            <h2 id="transport-heading">Transport till Kavallerimässen</h2>
-            <p>Det är inte möjligt att parkera på Kavallerimässen, så om man kör bil så rekommenderas gatuparkering i närheten av Östermalm/Gärdet. Åker man taxi till eller från Kavallerimässen går det självklart bra att bli avsläppt eller upphämtad direkt vid adressen.</p>
-            <p>Adressen till Kavallerimässen är Lidingövägen 28 och står även med på inbjudningskortet.</p>
-          </section>
+        <img class="divider" src="assets/divider.svg" alt="">
+        <section class="section" id="kavallerimassen" aria-labelledby="kavallerimassen-heading">
+          <h2 id="kavallerimassen-heading">Kavallerimässen</h2>
+          <p>Kavallerimässen är ett skyddsobjekt och vi behöver således besöksanmäla er. Vid inpassering den 1 maj behöver ni visa <strong>giltig legitimation</strong> (pass, körkort eller nationellt ID-kort).</p>
+          <p>Väl inne på mässen är det tillåtet att fotografera, notera dock att det är <strong>fotoförbud utanför Kavallerimässen och byggnaden precis bredvid (Högkvarteret)</strong> - så vi ber att inte ta några foton på byggnaderna.</p>
+          <p>Kavallerimässen ligger på våningsplan 2 i Kavallerikasernen. För er som har behov av att åka hiss upp så ber vi er kontakta Toast Masters Clara och Johan efter vigseln.</p>
+        </section>
 
-          <img class="divider" src="assets/divider.svg" alt="">
-          <section class="section" id="kavallerimassen" aria-labelledby="kavallerimassen-heading">
-            <h2 id="kavallerimassen-heading">Kavallerimässen</h2>
-            <p>Kavallerimässen är ett skyddsobjekt och vi behöver således besöksanmäla er. Vid inpassering den 1 maj behöver ni visa <strong>giltig legitimation</strong> (pass, körkort eller nationellt ID-kort).</p>
-            <p>Väl inne på mässen är det tillåtet att fotografera, notera dock att det är <strong>fotoförbud utanför Kavallerimässen och byggnaden precis bredvid (Högkvarteret)</strong> - så vi ber att inte ta några foton på byggnaderna.</p>
-            <p>Kavallerimässen ligger på våningsplan 2 i Kavallerikasernen. För er som har behov av att åka hiss upp så ber vi er kontakta Toast Masters Clara och Johan efter vigseln.</p>
-          </section>
+        <img class="divider" src="assets/divider.svg" alt="">
+        <section class="section" id="middag" aria-labelledby="middag-heading">
+          <h2 id="middag-heading">Middag och fest</h2>
+          <p>Efter vigseln väntar fortsatt firande på Kavallerimässen, där vi inleder med brudskål innan middag och fest tar vid.</p>
+          <p>Under middagen leds vi av Toast Masters Clara Berg och Johan Frisell - våra goda vänner från Försvarsmakten och Officersprogrammet på Karlberg.</p>
+          <p>Bröllopsfesten slutar kl 01:00.</p>
+        </section>
 
-          <img class="divider" src="assets/divider.svg" alt="">
-          <section class="section" id="middag" aria-labelledby="middag-heading">
-            <h2 id="middag-heading">Middag och fest</h2>
-            <p>Efter vigseln väntar fortsatt firande på Kavallerimässen, där vi inleder med brudskål innan middag och fest tar vid.</p>
-            <p>Under middagen leds vi av Toast Masters Clara Berg och Johan Frisell - våra goda vänner från Försvarsmakten och Officersprogrammet på Karlberg.</p>
-            <p>Bröllopsfesten slutar kl 01:00.</p>
-          </section>
+        <img class="divider" src="assets/divider.svg" alt="">
+        <section class="section" id="tal" aria-labelledby="tal-heading">
+          <h2 id="tal-heading">Är du intresserad av att hålla tal?</h2>
+          <p>Hör av dig till Toast Masters Clara Berg och Johan Frisell på <a href="mailto:nikeochwilliam@gmail.com">nikeochwilliam@gmail.com</a> senast <strong>1 april 2027</strong>. Skriv gärna en rad om vem du är, vad du tänker dig och kontaktuppgifter. Clara och Johan kommer att återkomma till dig i god tid innan bröllopet.</p>
+        </section>
 
-          <img class="divider" src="assets/divider.svg" alt="">
-          <section class="section" id="tal" aria-labelledby="tal-heading">
-            <h2 id="tal-heading">Är du intresserad av att hålla tal?</h2>
-            <p>Hör av dig till Toast Masters Clara Berg och Johan Frisell på <a href="mailto:nikeochwilliam@gmail.com">nikeochwilliam@gmail.com</a> senast <strong>1 april 2027</strong>. Skriv gärna en rad om vem du är, vad du tänker dig och kontaktuppgifter. Clara och Johan kommer att återkomma till dig i god tid innan bröllopet.</p>
-          </section>
+        <img class="divider" src="assets/divider.svg" alt="">
+        <section class="section" id="kladkod" aria-labelledby="kladkod-heading">
+          <h2 id="kladkod-heading">Klädkod</h2>
+          <p>Smoking! Vi älskar att klä upp och hoppas att ni gör detsamma. Våra vänner i Försvarsmakten (yrkes- som reservofficer) får gärna bära <strong>stor mässdräkt</strong>.</p>
+        </section>
 
-          <img class="divider" src="assets/divider.svg" alt="">
-          <section class="section" id="kladkod" aria-labelledby="kladkod-heading">
-            <h2 id="kladkod-heading">Klädkod</h2>
-            <p>Smoking! Vi älskar att klä upp och hoppas att ni gör detsamma. Våra vänner i Försvarsmakten (yrkes- som reservofficer) får gärna bära <strong>stor mässdräkt</strong>.</p>
-          </section>
+        <img class="divider" src="assets/divider.svg" alt="">
+        <section class="section" id="barn" aria-labelledby="barn-heading">
+          <h2 id="barn-heading">Barn</h2>
+          <p>Barn är varmt välkomna till vigseln i kyrkan. Middag och fest firar vi sedan tillsammans med våra vuxna vänner och familjer. För de allra minsta som fortfarande ammas gör vi självklart ett undantag.</p>
+        </section>
 
-          <img class="divider" src="assets/divider.svg" alt="">
-          <section class="section" id="barn" aria-labelledby="barn-heading">
-            <h2 id="barn-heading">Barn</h2>
-            <p>Barn är varmt välkomna till vigseln i kyrkan. Middag och fest firar vi sedan tillsammans med våra vuxna vänner och familjer. För de allra minsta som fortfarande ammas gör vi självklart ett undantag.</p>
-          </section>
-
-          <img class="divider" src="assets/divider.svg" alt="">
-          <section class="section" id="presenter" aria-labelledby="presenter-heading">
-            <h2 id="presenter-heading">Presenter</h2>
-            <p>Vi är otroligt tacksamma för att ni vill fira denna dag med oss – den största gåvan är att ni är med.</p>
-            <p>Den som önskar uppmärksamma oss med en gåva får gärna, om så önskas, bidra till vår bröllopsresa. Brudens bror Sebastian Hafström ansvarar för insamlingen (Swish 073&nbsp;094&nbsp;35&nbsp;67).</p>
-            <p>Vi tycker också om både vackra och praktiska ting från (exempelvis) KitchenLab, Svenskt Tenn, Wira Bruk, Carl Hansen, Frösö Handtryck, Georg Jensen och Rörstrand. Upplevelser, stora som små, är också uppskattade - allt från avkopplande aktiviteter, sportiga äventyr eller en trevlig middag på restaurang.</p>
-            <p>Det viktigaste för oss är förstås att få fira dagen tillsammans med er!</p>
-          </section>
-        </div>
-      </main>
-    </template>
+        <img class="divider" src="assets/divider.svg" alt="">
+        <section class="section" id="presenter" aria-labelledby="presenter-heading">
+          <h2 id="presenter-heading">Presenter</h2>
+          <p>Vi är otroligt tacksamma för att ni vill fira denna dag med oss – den största gåvan är att ni är med.</p>
+          <p>Den som önskar uppmärksamma oss med en gåva får gärna, om så önskas, bidra till vår bröllopsresa. Brudens bror Sebastian Hafström ansvarar för insamlingen (Swish 073&nbsp;094&nbsp;35&nbsp;67).</p>
+          <p>Vi tycker också om både vackra och praktiska ting från (exempelvis) KitchenLab, Svenskt Tenn, Wira Bruk, Carl Hansen, Frösö Handtryck, Georg Jensen och Rörstrand. Upplevelser, stora som små, är också uppskattade - allt från avkopplande aktiviteter, sportiga äventyr eller en trevlig middag på restaurang.</p>
+          <p>Det viktigaste för oss är förstås att få fira dagen tillsammans med er!</p>
+        </section>
+      </div>
+    </main>
     <script>
-      const SITE_PASSWORD = "snart2027";
-      const UNLOCK_STORAGE_KEY = "wedding-site-unlocked";
-      const form = document.getElementById("password-form");
-      const password = document.getElementById("site-password");
-      const error = document.getElementById("password-error");
-
       function setUpMenu() {
         const layer = document.getElementById("site-menu");
         const openButton = document.getElementById("menu-button");
@@ -654,47 +594,7 @@
         updateCurrent();
       }
 
-      function unlockSite() {
-        const content = document.getElementById("site-content");
-        document.getElementById("password-gate").replaceWith(content.content.cloneNode(true));
-        content.remove();
-        document.title = "Nike och Williams bröllop 1 maj 2027";
-        setUpMenu();
-        document.getElementById("wedding-content").focus();
-      }
-
-      document.getElementById("unlock-button").disabled = false;
-
-      password.addEventListener("input", () => {
-        password.removeAttribute("aria-invalid");
-        error.textContent = "";
-      });
-
-      form.addEventListener("submit", (event) => {
-        event.preventDefault();
-
-        if (password.value !== SITE_PASSWORD) {
-          error.textContent = "Fel lösenord. Försök igen.";
-          password.setAttribute("aria-invalid", "true");
-          password.focus();
-          return;
-        }
-
-        try {
-          localStorage.setItem(UNLOCK_STORAGE_KEY, "true");
-        } catch {
-          // Allow access even when the browser cannot remember it.
-        }
-        unlockSite();
-      });
-
-      try {
-        if (localStorage.getItem(UNLOCK_STORAGE_KEY) === "true") {
-          unlockSite();
-        }
-      } catch {
-        // Keep password entry available when browser storage is blocked.
-      }
+      setUpMenu();
     </script>
   </body>
 </html>
